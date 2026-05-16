@@ -1,0 +1,86 @@
+.navbar-toolbar {
+  background: var(--surface) !important;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  padding: 0 24px 0 12px !important;
+  min-height: 64px;
+}
+
+.navbar-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0;
+  padding-left: 0;
+}
+
+.navbar-logo {
+  color: var(--primary) !important;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0 8px 0 0 !important;
+  margin: 0 16px 0 0;
+  min-width: auto;
+  border-radius: 10px;
+}
+
+.navbar-tabs {
+  border-bottom: none;
+
+  .mat-mdc-tab-links {
+    gap: 12px;
+  }
+
+  .mat-mdc-tab-link {
+    color: var(--text-muted);
+    border-radius: 10px;
+    min-width: auto;
+    padding: 0 18px;
+    height: 40px;
+    margin: 0 4px;
+    opacity: 1;
+    font-weight: 500;
+    letter-spacing: normal;
+    overflow: hidden;
+
+    .mdc-tab__ripple,
+    .mat-mdc-tab-ripple,
+    .mat-mdc-focus-indicator,
+    .mat-mdc-focus-indicator::before,
+    .mat-ripple-element,
+    .mdc-tab__content {
+      border-radius: 10px;
+    }
+
+    .mat-mdc-focus-indicator::before {
+      border-radius: 10px !important;
+    }
+
+    .mdc-tab-indicator {
+      display: none;
+    }
+
+    &:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    &.mdc-tab--active,
+    &.mat-mdc-tab-link-active {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+  }
+
+  .mat-mdc-tab-header {
+    border-bottom: none;
+  }
+
+  .mdc-tab-indicator {
+    display: none;
+  }
+}

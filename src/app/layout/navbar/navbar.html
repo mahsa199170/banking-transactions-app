@@ -1,0 +1,56 @@
+<mat-toolbar class="navbar-toolbar">
+  <div class="navbar-container">
+    <a mat-button disableRipple routerLink="/" class="navbar-logo">
+      BankApp
+    </a>
+
+    <nav mat-tab-nav-bar [tabPanel]="tabPanel" class="navbar-tabs">
+      <a
+        mat-tab-link
+        disableRipple
+        [routerLink]="['/', appRoutes.DASHBOARD]"
+        routerLinkActive
+        [routerLinkActiveOptions]="{ exact: true }"
+        #rlaDashboard="routerLinkActive"
+        [active]="rlaDashboard.isActive"
+      >
+        Dashboard
+      </a>
+
+      <a
+        mat-tab-link
+        disableRipple
+        [routerLink]="['/', appRoutes.ACCOUNTS]"
+        routerLinkActive
+        #rlaAccounts="routerLinkActive"
+        [active]="rlaAccounts.isActive"
+      >
+        New Account
+      </a>
+
+      <a
+        mat-tab-link
+        disableRipple
+        [routerLink]="['/', appRoutes.TRANSFERS]"
+        routerLinkActive
+        #rlaTransfers="routerLinkActive"
+        [active]="rlaTransfers.isActive"
+      >
+        Transfer
+      </a>
+
+      <a
+        mat-tab-link
+        disableRipple
+        [routerLink]="['/', appRoutes.TRANSACTIONS]"
+        routerLinkActive
+        #rlaTransactions="routerLinkActive"
+        [active]="rlaTransactions.isActive"
+      >
+        History
+      </a>
+    </nav>
+  </div>
+</mat-toolbar>
+
+<mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>

@@ -1,0 +1,77 @@
+<section class="page-container dashboard-page">
+  <div class="dashboard-header">
+    <h1>Dashboard</h1>
+    <p>View all your banking accounts in one place.</p>
+  </div>
+
+  @if (hasAccounts) {
+    <div class="summary-grid">
+      <mat-card class="summary-card">
+        <mat-card-content>
+          <p class="summary-label">Total Accounts</p>
+          <p class="summary-value">{{ totalAccounts }}</p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="summary-card">
+        <mat-card-content>
+          <p class="summary-label">Total Balance</p>
+          <p class="summary-value">
+            {{ totalBalance | currency: 'USD' : 'symbol' : '1.2-2' }}
+          </p>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="summary-card">
+        <mat-card-content>
+          <p class="summary-label">Total Transfers</p>
+          <p class="summary-value">{{ totalTransfers }}</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <section class="accounts-section">
+      <h2>Your Accounts</h2>
+
+      <div class="accounts-grid">
+        @for (account of accounts; track account.id) {
+          <mat-card
+            class="account-card"
+            [class.chequing]="isChequing(account)"
+            [class.savings]="!isChequing(account)"
+          >
+            <mat-card-content>
+              <div class="account-card-header">
+                <h3 class="account-name">{{ account.accountName }}</h3>
+                <mat-chip-set>
+                  <mat-chip
+                    class="account-type-chip"
+                    [class.chequing-chip]="isChequing(account)"
+                    [class.savings-chip]="!isChequing(account)"
+                  >
+                    {{ getAccountTypeLabel(account) }}
+                  </mat-chip>
+                </mat-chip-set>
+              </div>
+
+              <p class="balance-label">Current Balance</p>
+              <p class="balance-value">
+                {{ account.balance | currency: 'USD' : 'symbol' : '1.2-2' }}
+              </p>
+            </mat-card-content>
+          </mat-card>
+        }
+      </div>
+    </section>
+  } @else {
+    <mat-card class="empty-state-card">
+      <mat-card-content>
+        <h2 class="empty-state-title">No Accounts Yet</h2>
+        <p class="empty-state-text">
+          You have not created any bank accounts yet. Use the New Account tab to
+          create your first chequing or savings account.
+        </p>
+      </mat-card-content>
+    </mat-card>
+  }
+</section>
