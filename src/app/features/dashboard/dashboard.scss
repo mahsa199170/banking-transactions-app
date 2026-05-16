@@ -1,0 +1,165 @@
+.dashboard-page {
+  .dashboard-header {
+    margin-bottom: 32px;
+
+    h1 {
+      font-size: 28px;
+      font-weight: 600;
+      margin: 0 0 6px;
+      color: var(--text-main);
+    }
+
+    p {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+  }
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.summary-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border);
+  padding: 8px 0;
+}
+
+.summary-label {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.summary-value {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.accounts-section {
+  h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 0 0 20px;
+    color: var(--text-main);
+  }
+}
+
+.accounts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.account-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border);
+  padding: 8px 0;
+
+  &.chequing {
+    border-left: 5px solid var(--chequing);
+  }
+
+  &.savings {
+    border-left: 5px solid var(--savings);
+  }
+}
+
+.account-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.account-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.account-type-chip {
+  --mdc-chip-label-text-size: 12px;
+  --mdc-chip-container-height: 28px;
+}
+
+.chequing-chip {
+  --mdc-chip-elevated-container-color: var(--chequing-light);
+  --mdc-chip-label-text-color: var(--chequing);
+}
+
+.savings-chip {
+  --mdc-chip-elevated-container-color: var(--savings-light);
+  --mdc-chip-label-text-color: var(--savings);
+}
+
+.balance-label {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.balance-value {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.empty-state-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border);
+  text-align: center;
+  padding: 48px 24px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.empty-state-title {
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.empty-state-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+@media (max-width: 992px) and (min-width: 769px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .accounts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .accounts-grid {
+    grid-template-columns: 1fr;
+  }
+}
