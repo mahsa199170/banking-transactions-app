@@ -1,59 +1,65 @@
-# BankingTransactionsApp
+# Banking Transactions App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.1.
+A simple banking web application built with **Angular 20** and **Angular Material**. Users can create chequing and savings accounts, transfer funds between accounts, and view transaction history. Data is persisted in the browser using **localStorage**.
 
-## Development server
+## Prerequisites
 
-To start a local development server, run:
+- **Node.js** 18+ (20+ recommended)
+- **npm** 9+
 
-```bash
-ng serve
-```
+## Setup and run
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+First, clone the repository and navigate into the project directory:
 
 ```bash
-ng generate component component-name
+git clone https://github.com/YOUR_USERNAME/banking-transactions-app.git
+cd banking-transactions-app
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Install dependencies and start the development server:
 
 ```bash
-ng generate --help
+npm install
+npm start
 ```
 
-## Building
+Open [http://localhost:4200](http://localhost:4200).
 
-To build the project run:
+## Manual test flow
 
-```bash
-ng build
-```
+1. Open the app → Dashboard shows empty state.
+2. **New Account** → create a Chequing account (e.g. $1000) → success snackbar.
+3. Create a second Savings account (e.g. $500).
+4. **Transfer** → select From/To, enter amount → **Transfer funds** → balances update; snackbar appears.
+5. **History** → filter by account → transfer appears.
+6. Refresh the browser → accounts, balances, and history persist.
+7. Open an invalid URL (e.g. `/unknown`) → **404 page** appears with options to return to the dashboard or other sections.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## localStorage keys
 
-## Running unit tests
+| Key                    | Data                  |
+| ---------------------- | --------------------- |
+| `banking-accounts`     | Account list          |
+| `banking_transactions` | Transfer transactions |
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## Notes
 
-```bash
-ng test
-```
+- **Dashboard** is an extra overview page and does not replace the required flows.
 
-## Running end-to-end tests
+## Page not found (404)
 
-For end-to-end (e2e) testing, run:
+If a user enters a **wrong or invalid URL**, the app does **not** break. Angular Router catches unknown paths and shows a dedicated **404 — Page not found** screen that:
 
-```bash
-ng e2e
-```
+- Explains that the page does not exist.
+- Offers a **Go to Dashboard** button.
+- Provides quick links to **New Account**, **Transfer**, and **History**.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Features
 
-## Additional Resources
+| Dashboard | `/` | Overview of accounts, balances, and transfer count |
+| New Account | `/accounts` | Create chequing or savings account with initial balance |
+| Transfer | `/transfers` | Transfer funds between accounts |
+| History | `/transactions` | View and filter transfer history |
+| Not Found | `**` (any invalid URL) | Friendly 404 page with navigation back to the app |
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Example: visit `http://localhost:4200/unknown` to see the 404 page.

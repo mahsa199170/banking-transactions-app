@@ -8,13 +8,14 @@
       <a
         mat-tab-link
         disableRipple
-        [routerLink]="['/', appRoutes.DASHBOARD]"
+        routerLink="/"
         routerLinkActive
         [routerLinkActiveOptions]="{ exact: true }"
         #rlaDashboard="routerLinkActive"
         [active]="rlaDashboard.isActive"
       >
-        Dashboard
+        <span class="tab-label-full">Dashboard</span>
+        <span class="tab-label-short">Home</span>
       </a>
 
       <a
@@ -25,7 +26,8 @@
         #rlaAccounts="routerLinkActive"
         [active]="rlaAccounts.isActive"
       >
-        New Account
+        <span class="tab-label-full">New Account</span>
+        <span class="tab-label-short">Account</span>
       </a>
 
       <a
@@ -36,7 +38,8 @@
         #rlaTransfers="routerLinkActive"
         [active]="rlaTransfers.isActive"
       >
-        Transfer
+        <span class="tab-label-full">Transfer</span>
+        <span class="tab-label-short">Transfer</span>
       </a>
 
       <a
@@ -47,7 +50,8 @@
         #rlaTransactions="routerLinkActive"
         [active]="rlaTransactions.isActive"
       >
-        History
+        <span class="tab-label-full">History</span>
+        <span class="tab-label-short">History</span>
       </a>
     </nav>
   </div>

@@ -1,1 +1,62 @@
-<p>create-account works!</p>
+<section class="page-container page-centered create-account-page">
+  <h1 class="page-title">New Account</h1>
+  <p class="page-subtitle">
+    Create a new chequing or savings account with an initial balance.
+  </p>
+
+  <mat-card class="app-card form-card">
+    <mat-card-content>
+      <form class="account-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Account name</mat-label>
+          <input matInput formControlName="accountName" autocomplete="off" />
+          @if (showError('accountName')) {
+            <mat-error>{{ getAccountNameError() }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Initial balance</mat-label>
+          <input
+            matInput
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            appNumericInput
+            formControlName="initialBalance"
+          />
+          <span matPrefix class="currency-prefix">$</span>
+          @if (showError('initialBalance')) {
+            <mat-error>{{ getInitialBalanceError() }}</mat-error>
+          }
+        </mat-form-field>
+
+        <fieldset class="account-type-fieldset">
+          <legend class="account-type-label">Account type</legend>
+          <mat-radio-group
+            formControlName="accountType"
+            class="account-type-group"
+            aria-label="Account type"
+          >
+            <mat-radio-button value="chequing">Chequing</mat-radio-button>
+            <mat-radio-button value="savings">Savings</mat-radio-button>
+          </mat-radio-group>
+          @if (showError('accountType')) {
+            <p class="field-error">{{ getAccountTypeError() }}</p>
+          }
+        </fieldset>
+
+        @if (showSubmitButton()) {
+          <div class="form-actions">
+            <app-custom-button
+              [label]="buttonLabel()"
+              [variant]="buttonVariant()"
+              [disabled]="isSubmitDisabled()"
+              (clicked)="onSubmit()"
+            />
+          </div>
+        }
+      </form>
+    </mat-card-content>
+  </mat-card>
+</section>

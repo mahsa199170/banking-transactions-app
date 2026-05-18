@@ -1,0 +1,90 @@
+.history-page {
+  .page-header {
+    max-width: 720px;
+    margin-bottom: 24px;
+  }
+
+  .filter-row,
+  .transactions-list {
+    max-width: 720px;
+  }
+}
+
+.filter-row {
+  margin-bottom: 24px;
+}
+
+.filter-field {
+  width: min(100%, 360px);
+}
+
+.transactions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.transaction-card {
+  border-left: 4px solid var(--primary);
+}
+
+.transaction-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.transaction-date {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.transaction-amount {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.transaction-route {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.route-arrow {
+  margin: 0 8px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.transaction-note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.empty-state-card {
+  max-width: 520px;
+  text-align: center;
+  padding: 16px 8px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.empty-state-title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.empty-state-text {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.5;
+}

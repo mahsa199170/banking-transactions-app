@@ -1,2 +1,31 @@
-<p>Page not found.</p>
-<a routerLink="/">Go to dashboard</a>
+<section class="page-container not-found-page">
+  <mat-card class="app-card not-found-card">
+    <mat-card-content>
+      <p class="not-found-code" aria-hidden="true">404</p>
+
+      <h1 class="not-found-title">Page not found</h1>
+      <p class="not-found-message">
+        The page you are looking for does not exist or may have been moved.
+        Return to your banking dashboard to continue managing accounts and
+        transfers.
+      </p>
+
+      <div class="not-found-actions">
+        <app-custom-button
+          label="Go to Dashboard"
+          variant="chequing"
+          (clicked)="goToDashboard()"
+        />
+      </div>
+
+      <nav class="not-found-links" aria-label="Quick navigation">
+        <span class="links-label">Or go to:</span>
+        <a [routerLink]="['/', appRoutes.ACCOUNTS]">New Account</a>
+        <span class="link-divider" aria-hidden="true">·</span>
+        <a [routerLink]="['/', appRoutes.TRANSFERS]">Transfer</a>
+        <span class="link-divider" aria-hidden="true">·</span>
+        <a [routerLink]="['/', appRoutes.TRANSACTIONS]">History</a>
+      </nav>
+    </mat-card-content>
+  </mat-card>
+</section>

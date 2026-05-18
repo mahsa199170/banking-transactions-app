@@ -5,5 +5,4 @@ export interface Account {
   accountName: string;
   accountType: AccountType;
   balance: number;
-  holderName?: string;
 }

@@ -1,0 +1,48 @@
+.custom-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 220px;
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    opacity 0.15s ease;
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  &--chequing {
+    background: var(--chequing);
+    color: #ffffff;
+
+    &:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+  }
+
+  &--savings {
+    background: var(--savings);
+    color: #ffffff;
+
+    &:hover:not(:disabled) {
+      background: #157347;
+    }
+  }
+
+  &--default {
+    background: var(--text-muted);
+    color: #ffffff;
+
+    &:hover:not(:disabled) {
+      background: #5c636a;
+    }
+  }
+}
