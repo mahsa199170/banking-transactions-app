@@ -1,1 +1,229 @@
-<p>transfers works!</p>
+<section class="page-container page-centered transfers-page">
+  <div class="page-header">
+    <h1 class="page-title">Transfer funds</h1>
+    <p class="page-subtitle">Move money between your accounts.</p>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="error-message" role="alert" aria-live="polite">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (!hasEnoughAccounts()) {
+    <mat-card class="app-card warning-card">
+      <mat-card-content>
+        <p class="warning-text">
+          You need at least two accounts to transfer funds.
+        </p>
+        <p class="warning-subtext">
+          Create another account before making a transfer.
+        </p>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  <mat-card class="app-card form-card">
+    <mat-card-content>
+      <form
+        class="transfer-form"
+        [formGroup]="transferForm"
+        (ngSubmit)="onSubmit()"
+      >
+        <div class="form-field">
+          <label class="field-label" for="fromAccountId">
+            From account <span class="required">*</span>
+          </label>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-select
+              id="fromAccountId"
+              formControlName="fromAccountId"
+              placeholder="Select source account"
+              [disabled]="!hasEnoughAccounts()"
+            >
+              @for (account of accounts(); track account.id) {
+                <mat-option [value]="account.id">
+                  {{ formatAccountOption(account) }}
+                </mat-option>
+              }
+            </mat-select>
+            @if (shouldShowError('fromAccountId')) {
+              <mat-error>{{ getFromAccountError() }}</mat-error>
+            }
+          </mat-form-field>
+          @if (fromAccountView) {
+            <div class="balance-hint">
+              <span class="balance-label">Current balance:</span>
+              <input
+                class="balance-binding"
+                type="number"
+                [(ngModel)]="fromAccountView.balance"
+                [ngModelOptions]="{ standalone: true }"
+                readonly
+                tabindex="-1"
+                aria-label="Source account balance"
+              />
+              <span class="balance-formatted">
+                {{
+                  fromAccountView.balance
+                    | currency: 'USD' : 'symbol' : '1.2-2'
+                }}
+              </span>
+            </div>
+          }
+        </div>
+
+        <div class="form-field">
+          <label class="field-label" for="toAccountId">
+            To account <span class="required">*</span>
+          </label>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-select
+              id="toAccountId"
+              formControlName="toAccountId"
+              placeholder="Select destination account"
+              [disabled]="!hasEnoughAccounts() || !selectedFromAccountId()"
+            >
+              @for (
+                account of availableDestinationAccounts();
+                track account.id
+              ) {
+                <mat-option [value]="account.id">
+                  {{ formatAccountOption(account) }}
+                </mat-option>
+              }
+            </mat-select>
+            @if (shouldShowError('toAccountId')) {
+              <mat-error>{{ getToAccountError() }}</mat-error>
+            }
+            @if (showSameAccountError()) {
+              <mat-error>
+                Source and destination accounts must be different.
+              </mat-error>
+            }
+          </mat-form-field>
+          @if (toAccountView) {
+            <div class="balance-hint">
+              <span class="balance-label">Current balance:</span>
+              <input
+                class="balance-binding"
+                type="number"
+                [(ngModel)]="toAccountView.balance"
+                [ngModelOptions]="{ standalone: true }"
+                readonly
+                tabindex="-1"
+                aria-label="Destination account balance"
+              />
+              <span class="balance-formatted">
+                {{
+                  toAccountView.balance | currency: 'USD' : 'symbol' : '1.2-2'
+                }}
+              </span>
+            </div>
+          }
+        </div>
+
+        <div class="form-field">
+          <label class="field-label" for="amount">
+            Amount <span class="required">*</span>
+          </label>
+          <mat-form-field appearance="outline" class="full-width">
+            <span matPrefix class="currency-prefix">$</span>
+            <input
+              id="amount"
+              matInput
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              appNumericInput
+              formControlName="amount"
+              [disabled]="!hasEnoughAccounts()"
+            />
+            @if (shouldShowError('amount')) {
+              <mat-error>{{ getAmountError() }}</mat-error>
+            }
+            @if (showInsufficientBalanceError()) {
+              <mat-error>Amount cannot exceed available balance.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+
+        <div class="form-field">
+          <label class="field-label" for="note">Note (optional)</label>
+          <mat-form-field appearance="outline" class="full-width">
+            <input
+              id="note"
+              matInput
+              formControlName="note"
+              placeholder="Add a short description"
+              [disabled]="!hasEnoughAccounts()"
+            />
+          </mat-form-field>
+        </div>
+
+        @if (canShowPreview()) {
+          <div class="transfer-preview">
+            <h2 class="preview-title">Transfer preview</h2>
+
+            <div class="preview-columns">
+              <div class="preview-block">
+                <p class="preview-label">From:</p>
+                <p class="preview-account">
+                  {{ fromAccountView!.accountName }}
+                </p>
+                <p class="preview-line">
+                  Current balance:
+                  {{
+                    fromAccountView!.balance
+                      | currency: 'USD' : 'symbol' : '1.2-2'
+                  }}
+                </p>
+                <p class="preview-line preview-after">
+                  After transfer:
+                  {{
+                    sourceBalanceAfterTransfer()
+                      | currency: 'USD' : 'symbol' : '1.2-2'
+                  }}
+                </p>
+              </div>
+
+              <div class="preview-block">
+                <p class="preview-label">To:</p>
+                <p class="preview-account">
+                  {{ toAccountView!.accountName }}
+                </p>
+                <p class="preview-line">
+                  Current balance:
+                  {{
+                    toAccountView!.balance | currency: 'USD' : 'symbol' : '1.2-2'
+                  }}
+                </p>
+                <p class="preview-line preview-after">
+                  After transfer:
+                  {{
+                    destinationBalanceAfterTransfer()
+                      | currency: 'USD' : 'symbol' : '1.2-2'
+                  }}
+                </p>
+              </div>
+            </div>
+
+            <p class="preview-amount">
+              Amount:
+              {{ enteredAmount() | currency: 'USD' : 'symbol' : '1.2-2' }}
+            </p>
+          </div>
+        }
+
+        <div class="form-actions">
+          <app-custom-button
+            label="Transfer funds"
+            variant="chequing"
+            [disabled]="isSubmitDisabled()"
+            (clicked)="onSubmit()"
+          />
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</section>

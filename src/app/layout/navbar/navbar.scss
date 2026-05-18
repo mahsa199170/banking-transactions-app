@@ -5,6 +5,7 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   padding: 0 24px 0 12px !important;
   min-height: 64px;
+  height: auto !important;
 }
 
 .navbar-container {
@@ -14,7 +15,8 @@
   width: 100%;
   max-width: 1180px;
   margin: 0;
-  padding-left: 0;
+  padding: 8px 0;
+  min-width: 0;
 }
 
 .navbar-logo {
@@ -25,27 +27,59 @@
   padding: 0 8px 0 0 !important;
   margin: 0 16px 0 0;
   min-width: auto;
+  flex-shrink: 0;
   border-radius: 10px;
 }
 
 .navbar-tabs {
+  flex: 1;
+  min-width: 0;
   border-bottom: none;
 
-  .mat-mdc-tab-links {
-    gap: 12px;
+  ::ng-deep .mat-mdc-tab-header {
+    border-bottom: none;
+    overflow: visible;
   }
 
-  .mat-mdc-tab-link {
+  ::ng-deep .mat-mdc-tab-link-container {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+    }
+  }
+
+  ::ng-deep .mat-mdc-tab-list {
+    flex-wrap: nowrap;
+  }
+
+  ::ng-deep .mat-mdc-tab-links {
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  ::ng-deep .mat-mdc-tab-link {
     color: var(--text-muted);
     border-radius: 10px;
     min-width: auto;
-    padding: 0 18px;
+    flex-shrink: 0;
+    padding: 0 16px;
     height: 40px;
-    margin: 0 4px;
+    margin: 0 2px;
     opacity: 1;
     font-weight: 500;
     letter-spacing: normal;
     overflow: hidden;
+    white-space: nowrap;
 
     .mdc-tab__ripple,
     .mat-mdc-tab-ripple,
@@ -76,11 +110,87 @@
     }
   }
 
-  .mat-mdc-tab-header {
-    border-bottom: none;
+  ::ng-deep .mdc-tab-indicator {
+    display: none;
+  }
+}
+
+.tab-label-short {
+  display: none;
+}
+
+:host mat-tab-nav-panel {
+  display: none;
+  height: 0;
+  border: none;
+}
+
+@media (max-width: 900px) {
+  .navbar-toolbar {
+    padding: 0 12px !important;
   }
 
-  .mdc-tab-indicator {
+  .navbar-logo {
+    margin-right: 8px;
+    font-size: 1.125rem;
+  }
+
+  .navbar-tabs ::ng-deep .mat-mdc-tab-link {
+    padding: 0 12px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar-toolbar {
+    padding: 0 8px !important;
+    min-height: auto;
+  }
+
+  .navbar-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px 0;
+  }
+
+  .navbar-logo {
+    margin: 0;
+    padding: 4px 8px !important;
+    align-self: flex-start;
+  }
+
+  .navbar-tabs {
+    width: 100%;
+
+    ::ng-deep .mat-mdc-tab-link-container {
+      margin: 0 -4px;
+      padding: 0 4px 4px;
+    }
+
+    ::ng-deep .mat-mdc-tab-link {
+      height: 36px;
+      padding: 0 10px;
+      font-size: 13px;
+    }
+  }
+
+  .tab-label-full {
     display: none;
+  }
+
+  .tab-label-short {
+    display: inline;
+  }
+}
+
+@media (max-width: 380px) {
+  .navbar-tabs ::ng-deep .mat-mdc-tab-links {
+    gap: 4px;
+  }
+
+  .navbar-tabs ::ng-deep .mat-mdc-tab-link {
+    padding: 0 8px;
+    font-size: 12px;
   }
 }

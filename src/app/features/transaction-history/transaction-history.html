@@ -1,1 +1,75 @@
-<p>transaction-history works!</p>
+<section class="page-container page-centered history-page">
+  <div class="page-header">
+    <h1 class="page-title">History</h1>
+    <p class="page-subtitle">
+      View transfer activity across your accounts.
+    </p>
+  </div>
+
+  @if (hasAccounts()) {
+    <div class="filter-row">
+      <mat-form-field appearance="outline" class="filter-field">
+        <mat-label>Filter by account</mat-label>
+        <mat-select
+          [value]="filterAccountId()"
+          (valueChange)="onFilterChange($event)"
+        >
+          <mat-option value="all">All accounts</mat-option>
+          @for (account of accounts(); track account.id) {
+            <mat-option [value]="account.id">
+              {{ formatAccountLabel(account) }}
+            </mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    @if (filteredTransactions().length > 0) {
+      <div class="transactions-list">
+        @for (transaction of filteredTransactions(); track transaction.id) {
+          <mat-card class="app-card transaction-card">
+            <mat-card-content>
+              <div class="transaction-header">
+                <p class="transaction-date">
+                  {{ transaction.createdAt | date: 'medium' }}
+                </p>
+                <p class="transaction-amount">
+                  {{ transaction.amount | currency: 'USD' : 'symbol' : '1.2-2' }}
+                </p>
+              </div>
+
+              <p class="transaction-route">
+                {{ transaction.fromAccountName }}
+                <span class="route-arrow">→</span>
+                {{ transaction.toAccountName }}
+              </p>
+
+              @if (transaction.note) {
+                <p class="transaction-note">{{ transaction.note }}</p>
+              }
+            </mat-card-content>
+          </mat-card>
+        }
+      </div>
+    } @else if (showEmptyTransactions()) {
+      <mat-card class="app-card empty-state-card">
+        <mat-card-content>
+          <h2 class="empty-state-title">No transactions yet</h2>
+          <p class="empty-state-text">
+            Transfer funds between your accounts to see activity here.
+          </p>
+        </mat-card-content>
+      </mat-card>
+    }
+  } @else {
+    <mat-card class="app-card empty-state-card">
+      <mat-card-content>
+        <h2 class="empty-state-title">No accounts in history</h2>
+        <p class="empty-state-text">
+          Open a chequing or savings account on the New Account page to see
+          transactions here.
+        </p>
+      </mat-card-content>
+    </mat-card>
+  }
+</section>

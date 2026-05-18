@@ -1,0 +1,11 @@
+<button
+  type="button"
+  class="custom-button"
+  [class.custom-button--chequing]="variant() === 'chequing'"
+  [class.custom-button--savings]="variant() === 'savings'"
+  [class.custom-button--default]="variant() === 'default'"
+  [disabled]="disabled()"
+  (click)="onClick()"
+>
+  {{ label() }}
+</button>
